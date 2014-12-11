@@ -16,7 +16,7 @@ That command will initialize the HubFlow tools in the current repo and prompt yo
 
 Now, whenever you run a HubFlow command from the `s2member` repo, that command will be run again from the `s2member-pro` repo. That means if we run `git hf feature start 18` to start a feature branch, it will create the feature branch on _both_ repos. The same goes for any other HubFlow command you run.
 
----
+### Working with feature branches
 
 So, let's say you wanted to start working on a specific GitHub Issue... say `#18`. You'd just type `git hf feature start 18`. That will create the `feature/18` branch and switch you to it (it will do some other stuff too, just read the output from that command).
 
