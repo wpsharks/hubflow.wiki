@@ -1,5 +1,21 @@
 It's really simple. Just install the hubflow tools (as per the instructions: https://github.com/websharks/hubflow#installation-websharks-flavor). When that's done, go into your repo directory (via CLI) and type `git hf init`. That's it! Now you're setup with the HubFlow tools for that repo.
 
+**Special Note on Synchronized Repos**
+
+If you're working on a project that has two repos, e.g., a repo for the Lite version and a repo for the Pro version (e.g., `s2member` and `s2member-pro`), and you're using the Lite repo on GitHub as the primary repo for tracking Issues for both versions, then you'll want to use the WebSharks Flavored HubFlow feature called Synchronized Repos.
+
+Here's how that works:
+
+Let's say someone opens an Issue on GitHub under the s2Member repo for a feature request that you decide should be both an s2Member _and_ an s2Member Pro feature. In this case, you'll need to create feature branches on both repos (`s2member` and `s2member-pro`). 
+
+To simplify this scenario (where you have two repos, one public and one private, and where you're tracking issues for both repos from just one repo on GitHub), we can setup synchronized repos with HubFlow. From within the primary repo (in this case, `s2member`), run the setup command with the `-asf` options:
+
+`git hf init -asf`
+
+That command will initialize the HubFlow tools in the current repo and prompt you for changes to the defaults--just accept all the defaults (press return), but when you get to the prompt that asks for the path to the synchronized repo, enter the path to the `s2member-pro` repo (e.g., `../s2member-pro/`).
+
+Now, whenever you run a HubFlow command from the `s2member` repo, that command will be run again from the `s2member-pro` repo. That means if we run `git hf feature start 18` to start a feature branch, it will create the feature branch on _both_ repos. The same goes for any other HubFlow command you run.
+
 ---
 
 So, let's say you wanted to start working on a specific GitHub Issue... say `#18`. You'd just type `git hf feature start 18`. That will create the `feature/18` branch and switch you to it (it will do some other stuff too, just read the output from that command).
