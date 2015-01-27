@@ -21,12 +21,13 @@ $ git clone --recursive https://github.com/websharks/[repo]
 $ git checkout -b 'feature/#123'
 ```
 
-Do some work and make improvements/changes. When you're ready to commit changes:
+Do some work and make improvements/changes.
+When you're ready to commit changes:
 
 ```
 $ git add --all
-$ git commit -m 'Updating XYZ Component; see: websharks/repo#123'
+$ git commit -m 'Updating XYZ Component. Closes websharks/repo#123'
 $ git push
 ```
 
-Now visit GitHub and create a Pull Request that is a request to merge `feature/#123` into `000000-dev`. If you visit the home page for the repo on GitHub, you should see a yellow banner across the top inviting you to submit a pull request with the most recent branch that you pushed; so this makes finding your way easy.
+Now visit GitHub and create a Pull Request that is a request to merge `feature/#123` into `000000-dev`. If you visit the home page for the repo on GitHub (e.g. `https://github.com/websharks/[repo]`, you should see a yellow banner across the top of the repo. This is inviting you to submit a pull request with the most recent branch that you just pushed. So this makes finding your way to the PR submission easy.
